@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Ad Be Silent</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <img alt="" src="icon48.png" width="30" height="30">
+    <h1>Ad Be Silent</h1>
+    <span id="status">Connecting</span>
+  </header>
+  <main>
+    <p id="issue" role="status" hidden></p>
+    <section id="controls" hidden>
+      <dl>
+        <div><dt>Ad indicator</dt><dd id="marker"></dd></div>
+        <div><dt>Tab audio</dt><dd id="audio"></dd></div>
+        <div><dt>Last ad action</dt><dd id="last"></dd></div>
+      </dl>
+      <button id="test" disabled>Run 5-second mute test</button>
+      <p id="result" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

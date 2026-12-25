@@ -1,4 +1,4 @@
-"""Check the exact contents of the downloadable Firefox and Opera GX packages."""
+"""Check all downloads against source and keep Chromium audio behavior in sync."""
 
 import hashlib
 import json
@@ -6,10 +6,16 @@ from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+
+for name in ["background.js", "watch.js", "popup.html", "popup.css"]:
+    if (ROOT / "chrome" / name).read_bytes() != (ROOT / "opera" / name).read_bytes():
+        raise SystemExit(f"Chrome and Opera GX differ in {name}")
+
 for folder, prefix in [
     ("addon", "Ad-Be-Silent"),
     ("tester", "Ad-Be-Silent-Test"),
     ("opera", "Ad-Be-Silent-Opera-GX"),
+    ("chrome", "Ad-Be-Silent-Chrome"),
 ]:
     source = ROOT / folder
     manifest = json.loads((source / "manifest.json").read_bytes())

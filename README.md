@@ -4,16 +4,28 @@ Ad Be Silent asks your browser to mute a Twitch tab when a video ad label or cou
 
 | Desktop browser | Download | Setup | Audio test |
 | --- | --- | --- | --- |
+| Google Chrome | [Chrome 0.1.0 preview](https://github.com/freyfromearth/ad-be-silent/raw/refs/heads/main/downloads/Ad-Be-Silent-Chrome-0.1.0.zip) | [Extract the ZIP](#try-it-in-chrome) | Built into the popup |
 | Firefox | [Firefox 0.1.0](https://github.com/freyfromearth/ad-be-silent/raw/refs/heads/main/downloads/Ad-Be-Silent-0.1.0.zip) | [Keep the ZIP intact](#try-it-in-firefox) | [Optional companion](#test-it-without-waiting-for-an-ad) |
 | Opera GX | [Opera GX 0.1.0 preview](https://github.com/freyfromearth/ad-be-silent/raw/refs/heads/main/downloads/Ad-Be-Silent-Opera-GX-0.1.0.zip) | [Extract the ZIP](#try-it-in-opera-gx) | Built into the popup |
 
 ## Disclaimer
 
-Ad Be Silent is an independent project with no affiliation with Twitch, Mozilla or Opera.
+Ad Be Silent is an independent project with no affiliation with Twitch, Google, Mozilla or Opera.
 
 The add-on controls tab audio. It does not intercept network requests, skip video, or change Twitch’s player settings. We have not verified whether using it affects ad delivery, how Twitch counts ad impressions, or creator earnings.
 
 Twitch’s [Terms of Service](https://legal.twitch.com/en/legal/terms-of-service/) restrict automated access. It’s unclear how those restrictions apply to checking on-screen ad indicators. Review the terms before using the add-on or its test companion.
+
+## Try it in Chrome
+
+1. Extract the Chrome ZIP to a folder you can keep in place.
+2. Open `chrome://extensions` in desktop Chrome 121 or later and enable **Developer mode**.
+3. Click **Load unpacked** and select the folder containing `manifest.json`. From a local checkout, select [chrome/](chrome/).
+4. Open a stream on **www.twitch.tv** or refresh your existing Twitch tab. Allow site access if prompted.
+
+With the stream audible, open **Ad Be Silent** from the puzzle piece menu and select **Run 5-second mute test**. Sound should return after about six seconds. Reopen the popup on the same tab to see the result before refreshing the page.
+
+**Test passed** means Chrome confirmed both audio changes. You can check **Ad indicator** and **Last ad action** during a real break. This preview passed offline simulations. Live testing in Chrome is still needed. See the [Chrome guide](chrome/README.md) for manual updates and troubleshooting.
 
 ## Try it in Opera GX
 
@@ -47,21 +59,21 @@ The companion adds a visible countdown to the page for five seconds. It checks w
 
 ## How it works
 
-- The [Firefox watcher](addon/watch.js) and [Opera GX watcher](opera/watch.js) check for Twitch’s visible video ad label or countdown. They wait 750 ms after both disappear to avoid brief bursts of audio between ads.
-- The [Firefox background script](addon/background.js) and [Opera GX service worker](opera/background.js) ask the browser to mute just the reporting tab. They restore audio only if the browser still identifies Ad Be Silent as the extension that muted it. Tabs you already muted stay muted.
+- The watchers for [Chrome](chrome/watch.js), [Firefox](addon/watch.js) and [Opera GX](opera/watch.js) check for Twitch’s visible video ad label or countdown. They wait 750 ms after both disappear to avoid brief bursts of audio between ads.
+- The [Chrome](chrome/background.js) and [Opera GX](opera/background.js) service workers and the [Firefox background script](addon/background.js) ask the browser to mute just the reporting tab. They restore audio only if the browser still identifies Ad Be Silent as the extension that muted it. Tabs you already muted stay muted.
 - Firefox can show **Stopped** for the background script while it is idle. The watcher runs in the Twitch page and sends a message when the break starts or ends.
 
 The add-on runs locally. It makes no network requests and collects no browsing history. The content script is limited to `https://www.twitch.tv/*`. The [tester](tester/) gets temporary access to the active tab when clicked.
 
 ## Troubleshooting
 
-If the test reports **No mute detected**, check the add-on’s site access and refresh the stream. If the tab stays muted after the break or after removing the extension, click the tab’s speaker icon.
+If the test reports **No mute detected** or the popup shows **Disconnected**, check the extension’s site access and refresh the stream. If sound stays off after a break, check the browser’s mute setting for Twitch and the player volume.
 
 [Report a problem](https://github.com/freyfromearth/ad-be-silent/issues) with your browser name and version, whether the five-second test passed, and what you saw in the player. Please leave out private account details.
 
 ## Development
 
-There is no build step. Each [download](downloads/) contains the files from [addon/](addon/), [tester/](tester/) or [opera/](opera/), with its manifest at the ZIP root.
+There is no build step. Each [download](downloads/) contains the files from [chrome/](chrome/), [addon/](addon/), [tester/](tester/) or [opera/](opera/), with its manifest at the ZIP root.
 
 Run `node --test tests/*.test.cjs` with Node.js 22 or newer for offline simulations. Run `python3 tests/verify.py` to check the packaged files against the source. Both checks use only standard libraries.
 

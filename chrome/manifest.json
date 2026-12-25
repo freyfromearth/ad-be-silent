@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "121",
+  "name": "Ad Be Silent",
+  "description": "Mute the current Twitch tab during video ads and restore audio afterward. Includes a five-second audio check.",
+  "version": "0.1.0",
+  "icons": {
+    "16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "Ad Be Silent",
+    "default_icon": { "16": "icon16.png", "32": "icon32.png" },
+    "default_popup": "popup.html"
+  },
+  "host_permissions": ["https://www.twitch.tv/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.twitch.tv/*"],
+      "js": ["watch.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": { "service_worker": "background.js" }
+}

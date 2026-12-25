@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Ad Be Silent Test</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header><img src="icon.svg" width="25" height="25" alt="">Ad Be Silent <span>LOCAL TEST</span></header>
+  <main role="status" aria-live="polite">
+    <h1 id="title">Checking this tab…</h1>
+    <p id="detail">Keep this panel open until the test finishes.</p>
+  </main>
+  <ul>
+    <li id="marker">Countdown on page</li>
+    <li id="mute">Tab muted by Ad Be Silent</li>
+    <li id="restore">Tab unmuted</li>
+  </ul>
+  <button type="button" id="again" hidden>Run again</button>
+</body>
+</html>

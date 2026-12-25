@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Ad Be Silent",
+  "description": "Mute this Firefox tab during Twitch video ad breaks and restore sound when the break ends.",
+  "version": "0.1.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ad-be-silent@local.invalid",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "host_permissions": ["https://www.twitch.tv/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.twitch.tv/*"],
+      "js": ["watch.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": { "scripts": ["background.js"] }
+}

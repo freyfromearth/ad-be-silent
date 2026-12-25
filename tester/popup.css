@@ -1,0 +1,22 @@
+* { box-sizing: border-box }
+body {
+  width: 332px; margin: 0; padding: 18px; color: #f7f6fc; background: #171622;
+  font: 14px/1.45 system-ui, sans-serif;
+}
+header, li { display: flex; align-items: center; gap: 9px }
+header { font-weight: 650 }
+header span { margin-left: auto; font-size: 10px; letter-spacing: 1.25px; color: #b7adff }
+h1 { margin: 18px 0 4px; font-size: 22px; letter-spacing: -.5px; line-height: 1.22 }
+p { margin: 0; min-height: 41px; color: #cbc9dd; font-size: 13px }
+ul { padding: 12px 0 0; margin: 13px 0 0; border-top: 1px solid #37354b }
+li { padding: 4px 0; font-size: 13px; color: #aba8bf }
+li::before { content: "·"; display: inline-grid; place-items: center; width: 17px; height: 17px;
+  background: #38354d; border-radius: 50%; font-weight: 700 }
+li.done { color: #f2f1ff }
+li.done::before { content:"✓"; color:#11261f; background:#8be4c2; font-size: 12px }
+#title.pass { color: #8be4c2 }
+#title.warn { color: #ffd393 }
+button { margin-top: 15px; width: 100%; color: #1b1234; background: #bcaaff; border: 0;
+  border-radius: 7px; padding: 10px; font: inherit; font-weight: 650; cursor:pointer }
+button:hover { background:#d2c7ff }
+button:focus-visible { outline: 2px solid white; outline-offset: 3px }

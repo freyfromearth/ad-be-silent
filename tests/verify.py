@@ -7,15 +7,17 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 
-for name in ["background.js", "watch.js", "popup.html", "popup.css"]:
-    if (ROOT / "chrome" / name).read_bytes() != (ROOT / "opera" / name).read_bytes():
-        raise SystemExit(f"Chrome and Opera GX differ in {name}")
+for folder in ["edge", "opera"]:
+    for name in ["background.js", "watch.js", "popup.html", "popup.css"]:
+        if (ROOT / "chrome" / name).read_bytes() != (ROOT / folder / name).read_bytes():
+            raise SystemExit(f"chrome/{name} and {folder}/{name} differ")
 
 for folder, prefix in [
     ("addon", "Ad-Be-Silent"),
     ("tester", "Ad-Be-Silent-Test"),
     ("opera", "Ad-Be-Silent-Opera-GX"),
     ("chrome", "Ad-Be-Silent-Chrome"),
+    ("edge", "Ad-Be-Silent-Edge"),
 ]:
     source = ROOT / folder
     manifest = json.loads((source / "manifest.json").read_bytes())

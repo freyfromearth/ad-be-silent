@@ -8,14 +8,21 @@ const countdown = "video-ad-countdown";
 const label = "video-ad-label";
 const flush = () => new Promise(resolve => setImmediate(resolve));
 
-for (const [browser, folder] of [["Opera GX", "opera"], ["Chrome", "chrome"]]) {
+const builds = [
+  { browser: "Opera GX", folder: "opera", popupName: "Opera" },
+  { browser: "Chrome", folder: "chrome", minimum: "121" },
+  { browser: "Microsoft Edge", folder: "edge", minimum: "121" }
+];
+
+for (const { browser, folder, popupName = browser, minimum } of builds) {
   describe(browser, () => {
     const source = name => readFileSync(join(__dirname, "..", folder, name), "utf8");
 
     test("limits site access to Twitch and loads the packaged MV3 entry points", () => {
       const manifest = JSON.parse(source("manifest.json"));
       assert.equal(manifest.manifest_version, 3);
-      if (browser === "Chrome") assert.equal(manifest.minimum_chrome_version, "121");
+      if (minimum) assert.equal(manifest.minimum_chrome_version, minimum);
+      assert.equal(manifest.update_url, undefined);
       assert.deepEqual(manifest.host_permissions, ["https://www.twitch.tv/*"]);
       assert.deepEqual(manifest.permissions ?? [], []);
       assert.equal(manifest.content_scripts.length, 1);
@@ -290,7 +297,7 @@ for (const [browser, folder] of [["Opera GX", "opera"], ["Chrome", "chrome"]]) {
       await flush();
       assert.equal(reopened.audio.textContent, "Unmuted");
       assert.match(reopened.result.textContent, /^Test passed/);
-      assert.ok(reopened.result.textContent.includes(browser === "Chrome" ? "Chrome confirmed" : "Opera confirmed"));
+      assert.ok(reopened.result.textContent.includes(`${popupName} confirmed`));
       assert.equal(reopened.last.textContent, "None this page");
     });
 

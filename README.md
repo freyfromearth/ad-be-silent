@@ -1,8 +1,16 @@
 # Ad Be Silent
 
-A Firefox add-on that mutes the current Twitch tab during video ad breaks and brings the sound back when the break ends. The video keeps playing, the player volume stays where you set it, and other tabs keep their own audio.
+Ad Be Silent asks Firefox to mute a Twitch tab when a video ad label or countdown appears. When both indicators disappear, it restores sound only if it was responsible for the mute. Your player volume and other tabs stay unchanged.
 
 **[Download Ad Be Silent 0.1.0](https://github.com/freyfromearth/ad-be-silent/raw/refs/heads/main/downloads/Ad-Be-Silent-0.1.0.zip)** · [Optional five-second test](#test-it-without-waiting-for-an-ad) · [Source](addon/)
+
+## Disclaimer
+
+Ad Be Silent is an independent project. Neither Twitch nor Mozilla sponsors or endorses it.
+
+The add-on controls tab audio. It does not intercept network requests, skip video, or change Twitch’s player settings. We have not verified whether using it affects ad delivery, how Twitch counts ad impressions, or creator earnings.
+
+Twitch’s [Terms of Service](https://legal.twitch.com/en/legal/terms-of-service/) restrict automated access. It’s unclear how those restrictions apply to checking on-screen ad indicators. Review the terms before using the add-on or its test companion.
 
 ## Try it in Firefox
 
@@ -29,7 +37,7 @@ The companion adds a visible countdown to the page for five seconds. It checks w
 - [background.js](addon/background.js) asks Firefox to mute just the reporting tab. It only restores audio if Firefox still identifies Ad Be Silent as the extension that muted it. Tabs you already muted stay muted.
 - Firefox can show **Stopped** for the background script while it is idle. The watcher runs in the Twitch page and sends a message when the break starts or ends.
 
-The add-on runs locally. It makes no network requests, collects no browsing history, and leaves Twitch’s ad delivery and video controls alone. The content script is limited to `https://www.twitch.tv/*`. The [tester](tester/) gets temporary access to the active tab when clicked.
+The add-on runs locally. It makes no network requests and collects no browsing history. The content script is limited to `https://www.twitch.tv/*`. The [tester](tester/) gets temporary access to the active tab when clicked.
 
 ## Troubleshooting
 
@@ -43,4 +51,6 @@ There is no build step. The [download files](downloads/) contain the contents of
 
 Run `node --test tests/*.test.cjs` with Node.js 22 or newer for offline simulations. Run `python3 tests/verify.py` to check the packaged files against the source. Both checks use only standard libraries.
 
-Independent project. No affiliation with Twitch or Mozilla.
+## License
+
+Ad Be Silent and its test companion are available under the [MIT License](LICENSE), without warranty. Include the copyright and permission notices when redistributing copies or substantial portions of the software.

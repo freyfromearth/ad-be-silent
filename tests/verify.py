@@ -1,4 +1,4 @@
-"""Check the exact contents of both downloadable Firefox packages."""
+"""Check the exact contents of the downloadable Firefox and Opera GX packages."""
 
 import hashlib
 import json
@@ -6,7 +6,11 @@ from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-for folder, prefix in [("addon", "Ad-Be-Silent"), ("tester", "Ad-Be-Silent-Test")]:
+for folder, prefix in [
+    ("addon", "Ad-Be-Silent"),
+    ("tester", "Ad-Be-Silent-Test"),
+    ("opera", "Ad-Be-Silent-Opera-GX"),
+]:
     source = ROOT / folder
     manifest = json.loads((source / "manifest.json").read_bytes())
     package = ROOT / "downloads" / f"{prefix}-{manifest['version']}.zip"

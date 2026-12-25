@@ -1,16 +1,30 @@
 # Ad Be Silent
 
-Ad Be Silent asks Firefox to mute a Twitch tab when a video ad label or countdown appears. When both indicators disappear, it restores sound only if it was responsible for the mute. Your player volume and other tabs stay unchanged.
+Ad Be Silent asks your browser to mute a Twitch tab when a video ad label or countdown appears. When both indicators disappear, it restores sound only if it was responsible for the mute. Your player volume and other tabs stay unchanged.
 
-**[Download Ad Be Silent 0.1.0](https://github.com/freyfromearth/ad-be-silent/raw/refs/heads/main/downloads/Ad-Be-Silent-0.1.0.zip)** · [Optional five-second test](#test-it-without-waiting-for-an-ad) · [Source](addon/)
+| Desktop browser | Download | Setup | Audio test |
+| --- | --- | --- | --- |
+| Firefox | [Firefox 0.1.0](https://github.com/freyfromearth/ad-be-silent/raw/refs/heads/main/downloads/Ad-Be-Silent-0.1.0.zip) | [Keep the ZIP intact](#try-it-in-firefox) | [Optional companion](#test-it-without-waiting-for-an-ad) |
+| Opera GX | [Opera GX 0.1.0 preview](https://github.com/freyfromearth/ad-be-silent/raw/refs/heads/main/downloads/Ad-Be-Silent-Opera-GX-0.1.0.zip) | [Extract the ZIP](#try-it-in-opera-gx) | Built into the popup |
 
 ## Disclaimer
 
-Ad Be Silent is an independent project. Neither Twitch nor Mozilla sponsors or endorses it.
+Ad Be Silent is an independent project with no affiliation with Twitch, Mozilla or Opera.
 
 The add-on controls tab audio. It does not intercept network requests, skip video, or change Twitch’s player settings. We have not verified whether using it affects ad delivery, how Twitch counts ad impressions, or creator earnings.
 
 Twitch’s [Terms of Service](https://legal.twitch.com/en/legal/terms-of-service/) restrict automated access. It’s unclear how those restrictions apply to checking on-screen ad indicators. Review the terms before using the add-on or its test companion.
+
+## Try it in Opera GX
+
+1. Extract the Opera GX ZIP to a folder you can keep in place.
+2. Open `opera://extensions` in desktop Opera GX and enable **Developer mode**.
+3. Click **Load unpacked** and choose the folder containing `manifest.json`. From a local checkout, select [opera/](opera/).
+4. Refresh your stream on **www.twitch.tv** in a regular tab. Allow access if prompted. The GX sidebar and embedded players are outside this preview’s scope.
+
+With the stream audible, open **Ad Be Silent** in the extensions menu and click **Run 5-second mute test**. Sound should return after about six seconds. You can close the popup and reopen it in the same tab to see the result until the page reloads.
+
+**Test passed** confirms that the browser reported both audio changes. During a real ad, check **Ad indicator** and **Last ad action** separately. This preview passed offline simulations. Opera GX and real Twitch breaks still need live testing. See the [Opera GX guide](opera/README.md) for updates and troubleshooting.
 
 ## Try it in Firefox
 
@@ -23,7 +37,7 @@ This is an unsigned preview for desktop Firefox 140 or newer. Firefox removes te
 
 To load from source, choose [addon/manifest.json](addon/manifest.json) from a local checkout. The repository’s **Code → Download ZIP** contains the whole project, so extract that archive first.
 
-## Test it without waiting for an ad
+### Test it without waiting for an ad
 
 Keep Ad Be Silent installed. Load the [test companion 1.0.0](https://github.com/freyfromearth/ad-be-silent/raw/refs/heads/main/downloads/Ad-Be-Silent-Test-1.0.0.zip) as a second temporary add-on. On an audible stream outside fullscreen, open Firefox’s extensions menu and select **Ad Be Silent Test**. Keep the panel open for about six seconds.
 
@@ -33,8 +47,8 @@ The companion adds a visible countdown to the page for five seconds. It checks w
 
 ## How it works
 
-- [watch.js](addon/watch.js) checks for Twitch’s visible video ad label or countdown. It waits 750 ms after both disappear to avoid brief bursts of audio between ads.
-- [background.js](addon/background.js) asks Firefox to mute just the reporting tab. It only restores audio if Firefox still identifies Ad Be Silent as the extension that muted it. Tabs you already muted stay muted.
+- The [Firefox watcher](addon/watch.js) and [Opera GX watcher](opera/watch.js) check for Twitch’s visible video ad label or countdown. They wait 750 ms after both disappear to avoid brief bursts of audio between ads.
+- The [Firefox background script](addon/background.js) and [Opera GX service worker](opera/background.js) ask the browser to mute just the reporting tab. They restore audio only if the browser still identifies Ad Be Silent as the extension that muted it. Tabs you already muted stay muted.
 - Firefox can show **Stopped** for the background script while it is idle. The watcher runs in the Twitch page and sends a message when the break starts or ends.
 
 The add-on runs locally. It makes no network requests and collects no browsing history. The content script is limited to `https://www.twitch.tv/*`. The [tester](tester/) gets temporary access to the active tab when clicked.
@@ -43,11 +57,11 @@ The add-on runs locally. It makes no network requests and collects no browsing h
 
 If the test reports **No mute detected**, check the add-on’s site access and refresh the stream. If the tab stays muted after the break or after removing the extension, click the tab’s speaker icon.
 
-[Report a problem](https://github.com/freyfromearth/ad-be-silent/issues) with your Firefox version, whether the five-second test passed, and what you saw in the player. Please leave out private account details.
+[Report a problem](https://github.com/freyfromearth/ad-be-silent/issues) with your browser name and version, whether the five-second test passed, and what you saw in the player. Please leave out private account details.
 
 ## Development
 
-There is no build step. The [download files](downloads/) contain the contents of [addon/](addon/) and [tester/](tester/) respectively, each with its manifest at the ZIP root.
+There is no build step. Each [download](downloads/) contains the files from [addon/](addon/), [tester/](tester/) or [opera/](opera/), with its manifest at the ZIP root.
 
 Run `node --test tests/*.test.cjs` with Node.js 22 or newer for offline simulations. Run `python3 tests/verify.py` to check the packaged files against the source. Both checks use only standard libraries.
 
